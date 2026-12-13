@@ -1,0 +1,308 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DESIGN by Aryan — Pro Video Editor</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+      background-color: #0D0D0F;
+      color: #F4F4F6;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Poppins', 'Inter', sans-serif; }
+    input[type="range"] { accent-color: #00F0FF; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .glow-cyan { box-shadow: 0 0 24px rgba(0, 240, 255, 0.25); }
+    .glow-pink { box-shadow: 0 0 24px rgba(255, 42, 133, 0.28); }
+    .text-glow { text-shadow: 0 0 22px rgba(0, 240, 255, 0.55), 0 0 42px rgba(255, 42, 133, 0.35); }
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    .splash-glow {
+      background: radial-gradient(circle at 50% 45%, rgba(0, 240, 255, 0.14), rgba(255, 42, 133, 0.08) 40%, transparent 70%);
+    }
+    .studio-bg {
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0D0D0F] text-[#F4F4F6] select-none">
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[90] px-4 py-2 rounded-full bg-[#18181C]/95 border border-[#00F0FF]/40 text-xs font-medium text-white shadow-2xl backdrop-blur"></div>
+
+  <!-- ==================== SCREEN 1: BRAND SPLASH ==================== -->
+  <section id="screenSplash" class="fixed inset-0 z-50 bg-[#0D0D0F] splash-glow flex flex-col items-center justify-center px-6 transition-opacity duration-500">
+    <div class="flex flex-col items-center text-center">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#00F0FF] to-[#FF2A85] p-[2px] mb-5 glow-cyan">
+        <div class="w-full h-full rounded-[14px] bg-[#0D0D0F] flex items-center justify-center">
+          <svg class="w-8 h-8 text-[#00F0FF]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </div>
+      </div>
+      <h1 class="font-display text-5xl sm:text-6xl font-extrabold tracking-[0.22em] text-white text-glow">DESIGN</h1>
+      <p class="mt-2 text-sm sm:text-base font-medium tracking-widest text-[#00F0FF]">by Aryan</p>
+
+      <div class="w-56 h-1.5 bg-[#18181C] rounded-full overflow-hidden mt-8 border border-white/10">
+        <div id="splashProgress" class="h-full bg-gradient-to-r from-[#00F0FF] to-[#FF2A85] rounded-full transition-all duration-150" style="width: 12%"></div>
+      </div>
+      <button id="skipSplashBtn" type="button" class="mt-6 text-[11px] text-zinc-400 hover:text-white underline underline-offset-4">
+        Skip Intro
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: MULTI-LANGUAGE ==================== -->
+  <section id="screenLanguage" class="hidden min-h-screen flex flex-col justify-between max-w-2xl mx-auto px-5 py-8">
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#00F0FF]">DESIGN by Aryan</span>
+          <h2 id="langHeading" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Choose Your Language</h2>
+          <p id="langSub" class="text-xs sm:text-sm text-zinc-400 mt-1">Select your preferred interface language to continue</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="langGrid">
+        <button type="button" data-lang="en" class="lang-card text-left p-4 rounded-2xl bg-[#18181C] border-2 border-[#00F0FF] transition hover:bg-[#202026]">
+          <div class="text-xl mb-1.5">🇺🇸</div>
+          <div class="font-semibold text-sm text-white">English</div>
+          <div class="text-[11px] text-zinc-400">Default</div>
+        </button>
+        <button type="button" data-lang="hi" class="lang-card text-left p-4 rounded-2xl bg-[#18181C] border border-white/10 transition hover:bg-[#202026]">
+          <div class="text-xl mb-1.5">🇮🇳</div>
+          <div class="font-semibold text-sm text-white">हिन्दी</div>
+          <div class="text-[11px] text-zinc-400">Hindi</div>
+        </button>
+        <button type="button" data-lang="bho" class="lang-card text-left p-4 rounded-2xl bg-[#18181C] border border-white/10 transition hover:bg-[#202026]">
+          <div class="text-xl mb-1.5">🇮🇳</div>
+          <div class="font-semibold text-sm text-white">भोजपुरी</div>
+          <div class="text-[11px] text-zinc-400">Bhojpuri</div>
+        </button>
+        <button type="button" data-lang="es" class="lang-card text-left p-4 rounded-2xl bg-[#18181C] border border-white/10 transition hover:bg-[#202026]">
+          <div class="text-xl mb-1.5">🇪🇸</div>
+          <div class="font-semibold text-sm text-white">Español</div>
+          <div class="text-[11px] text-zinc-400">Spanish</div>
+        </button>
+        <button type="button" data-lang="ar" class="lang-card text-left p-4 rounded-2xl bg-[#18181C] border border-white/10 transition hover:bg-[#202026]">
+          <div class="text-xl mb-1.5">🇸🇦</div>
+          <div class="font-semibold text-sm text-white">العربية</div>
+          <div class="text-[11px] text-zinc-400">Arabic</div>
+        </button>
+        <button type="button" data-lang="fr" class="lang-card text-left p-4 rounded-2xl bg-[#18181C] border border-white/10 transition hover:bg-[#202026]">
+          <div class="text-xl mb-1.5">🇫🇷</div>
+          <div class="font-semibold text-sm text-white">Français</div>
+          <div class="text-[11px] text-zinc-400">French</div>
+        </button>
+      </div>
+
+      <div class="mt-4 bg-[#18181C] border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+        <span class="text-xs text-zinc-300 font-medium">More Languages / All Languages</span>
+        <select id="moreLangSelect" class="bg-[#0D0D0F] border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#00F0FF]">
+          <option value="">Select...</option>
+          <option value="hi">मराठी (Marathi / Hindi UI)</option>
+          <option value="en">தமிழ் (Tamil / English UI)</option>
+          <option value="en">বাংলা (Bengali / English UI)</option>
+          <option value="en">Deutsch (German)</option>
+          <option value="en">日本語 (Japanese)</option>
+          <option value="es">Português (Portuguese)</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="continueLangBtn" type="button" class="mt-8 w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#00F0FF] to-[#FF2A85] text-[#0D0D0F] font-bold text-sm sm:text-base glow-cyan transition hover:opacity-95">
+      Continue →
+    </button>
+  </section>
+
+  <!-- ==================== SCREEN 3: HOME DASHBOARD ==================== -->
+  <section id="screenHome" class="hidden min-h-screen flex flex-col max-w-5xl mx-auto px-4 sm:px-6 py-4 pb-10">
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between py-2 mb-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00F0FF] to-[#FF2A85] flex items-center justify-center font-extrabold text-[#0D0D0F] text-sm">D</div>
+        <div>
+          <span class="font-display font-extrabold text-lg tracking-wider text-white">DESIGN</span>
+          <span class="text-[11px] text-[#00F0FF] font-semibold ml-1.5">by Aryan</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="homeQualityBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#18181C] border border-white/10 text-xs font-semibold text-[#00F0FF] hover:bg-[#222228]">
+          1080p • 60fps
+        </button>
+        <button id="homeSettingsBtn" type="button" class="p-2 rounded-xl bg-[#18181C] border border-white/10 text-zinc-300 hover:text-white" title="Settings">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero New Project Card -->
+    <div class="rounded-3xl bg-gradient-to-br from-[#00F0FF]/20 via-[#18181C] to-[#FF2A85]/20 border border-white/10 p-5 sm:p-6 mb-5">
+      <button id="newProjectBtn" type="button" class="w-full py-5 rounded-2xl bg-gradient-to-r from-[#00F0FF] to-[#FF2A85] text-[#0D0D0F] font-display font-extrabold text-lg sm:text-xl tracking-wide shadow-xl glow-cyan hover:opacity-95 transition flex items-center justify-center gap-2.5">
+        <span class="text-2xl leading-none">+</span>
+        <span id="i18nNewProject">New Project</span>
+      </button>
+
+      <!-- Quick Action Pills -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+        <button type="button" data-quick="autocut" class="quick-pill py-2.5 px-3 rounded-xl bg-[#18181C]/90 hover:bg-[#22222A] border border-white/10 text-xs font-semibold text-white flex items-center justify-center gap-1.5">
+          <span>✂️</span> Auto Cut
+        </button>
+        <button type="button" data-quick="captions" class="quick-pill py-2.5 px-3 rounded-xl bg-[#18181C]/90 hover:bg-[#22222A] border border-white/10 text-xs font-semibold text-white flex items-center justify-center gap-1.5">
+          <span>💬</span> AI Captions
+        </button>
+        <button type="button" data-quick="templates" class="quick-pill py-2.5 px-3 rounded-xl bg-[#18181C]/90 hover:bg-[#22222A] border border-white/10 text-xs font-semibold text-white flex items-center justify-center gap-1.5">
+          <span>✨</span> Templates
+        </button>
+        <button type="button" data-quick="removebg" class="quick-pill py-2.5 px-3 rounded-xl bg-[#18181C]/90 hover:bg-[#22222A] border border-white/10 text-xs font-semibold text-white flex items-center justify-center gap-1.5">
+          <span>🪄</span> Remove BG
+        </button>
+      </div>
+    </div>
+
+    <!-- Aspect Ratio Pre-Selector Bar -->
+    <div class="mb-6">
+      <div class="flex items-center justify-between mb-2.5">
+        <h3 id="i18nAspectTitle" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Aspect Ratio</h3>
+        <span class="text-[11px] text-[#00F0FF]" id="homeRatioLabel">Selected: 9:16</span>
+      </div>
+      <div class="grid grid-cols-5 gap-2" id="homeRatioBar">
+        <button type="button" data-ratio="9:16" class="home-ratio-btn p-2.5 rounded-2xl bg-[#18181C] border-2 border-[#00F0FF] flex flex-col items-center gap-1 text-center">
+          <div class="w-4 h-7 rounded-sm border-2 border-[#00F0FF]"></div>
+          <span class="text-xs font-bold text-white">9:16</span>
+          <span class="text-[9px] text-zinc-400 leading-tight">Reels / Shorts</span>
+        </button>
+        <button type="button" data-ratio="16:9" class="home-ratio-btn p-2.5 rounded-2xl bg-[#18181C] border border-white/10 flex flex-col items-center gap-1 text-center">
+          <div class="w-7 h-4 rounded-sm border-2 border-zinc-400 mt-1.5 mb-1.5"></div>
+          <span class="text-xs font-bold text-white">16:9</span>
+          <span class="text-[9px] text-zinc-400 leading-tight">YouTube</span>
+        </button>
+        <button type="button" data-ratio="1:1" class="home-ratio-btn p-2.5 rounded-2xl bg-[#18181C] border border-white/10 flex flex-col items-center gap-1 text-center">
+          <div class="w-5 h-5 rounded-sm border-2 border-zinc-400 mt-1 mb-1"></div>
+          <span class="text-xs font-bold text-white">1:1</span>
+          <span class="text-[9px] text-zinc-400 leading-tight">Square</span>
+        </button>
+        <button type="button" data-ratio="4:5" class="home-ratio-btn p-2.5 rounded-2xl bg-[#18181C] border border-white/10 flex flex-col items-center gap-1 text-center">
+          <div class="w-5 h-6 rounded-sm border-2 border-zinc-400 mt-0.5 mb-0.5"></div>
+          <span class="text-xs font-bold text-white">4:5</span>
+          <span class="text-[9px] text-zinc-400 leading-tight">Portrait</span>
+        </button>
+        <button type="button" data-ratio="2.35:1" class="home-ratio-btn p-2.5 rounded-2xl bg-[#18181C] border border-white/10 flex flex-col items-center gap-1 text-center">
+          <div class="w-8 h-3 rounded-sm border-2 border-zinc-400 mt-2 mb-2"></div>
+          <span class="text-xs font-bold text-white">2.35:1</span>
+          <span class="text-[9px] text-zinc-400 leading-tight">Cinema</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Local Projects Grid -->
+    <div>
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="i18nProjectsTitle" class="text-sm font-bold text-white">Local Projects</h3>
+        <span id="projectCountBadge" class="text-xs text-zinc-400">3 drafts</span>
+      </div>
+      <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== NEW PROJECT MODAL ==================== -->
+  <div id="newProjectModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg bg-[#18181C] border border-white/15 rounded-t-3xl sm:rounded-3xl p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-white">Create New Project</h3>
+        <button id="closeNewProjModal" type="button" class="text-zinc-400 hover:text-white text-lg">✕</button>
+      </div>
+      <div>
+        <label class="text-xs text-zinc-400 block mb-2">Select Aspect Ratio</label>
+        <div class="grid grid-cols-5 gap-1.5" id="modalRatioGroup">
+          <button type="button" data-ratio="9:16" class="modal-ratio-btn py-2 rounded-xl bg-[#00F0FF]/20 border border-[#00F0FF] text-xs font-bold text-[#00F0FF]">9:16</button>
+          <button type="button" data-ratio="16:9" class="modal-ratio-btn py-2 rounded-xl bg-[#0D0D0F] border border-white/10 text-xs font-bold text-zinc-300">16:9</button>
+          <button type="button" data-ratio="1:1" class="modal-ratio-btn py-2 rounded-xl bg-[#0D0D0F] border border-white/10 text-xs font-bold text-zinc-300">1:1</button>
+          <button type="button" data-ratio="4:5" class="modal-ratio-btn py-2 rounded-xl bg-[#0D0D0F] border border-white/10 text-xs font-bold text-zinc-300">4:5</button>
+          <button type="button" data-ratio="2.35:1" class="modal-ratio-btn py-2 rounded-xl bg-[#0D0D0F] border border-white/10 text-xs font-bold text-zinc-300">2.35:1</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <label for="homeVideoInput" class="cursor-pointer py-3 px-4 rounded-2xl bg-gradient-to-r from-[#00F0FF] to-[#FF2A85] text-[#0D0D0F] font-bold text-sm text-center">
+          + Import Video / Media
+        </label>
+        <input id="homeVideoInput" type="file" accept="video/*,image/*" class="hidden" />
+        <button id="startDemoEditorBtn" type="button" class="py-3 px-4 rounded-2xl bg-[#0D0D0F] border border-white/15 hover:border-[#00F0FF] text-white font-semibold text-sm">
+          Start with Demo Clip
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS / QUALITY MODAL ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#18181C] border border-white/15 rounded-3xl p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-base font-bold text-white">Studio Settings</h3>
+        <button id="closeSettingsBtn" type="button" class="text-zinc-400 hover:text-white">✕</button>
+      </div>
+      <button id="switchLangFromHomeBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-[#0D0D0F] border border-white/10 text-xs font-semibold text-left text-white flex justify-between items-center">
+        <span>Change App Language</span>
+        <span class="text-[#00F0FF]">→</span>
+      </button>
+      <div class="text-xs text-zinc-400">
+        Project drafts are saved locally in your browser. Zero server upload required.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 4: CORE VIDEO EDITOR ==================== -->
+  <section id="screenEditor" class="hidden min-h-screen flex flex-col bg-[#0D0D0F]">
+
+    <!-- ZONE A: Top Navigation & Export Bar -->
+    <header class="h-13 border-b border-white/10 bg-[#121216] px-3 sm:px-4 py-2 flex items-center justify-between gap-2 sticky top-0 z-30">
+      <div class="flex items-center gap-2">
+        <button id="backHomeBtn" type="button" class="p-2 rounded-xl bg-[#18181C] hover:bg-[#232329] text-zinc-200 transition" title="Back to Home">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <div class="hidden sm:block">
+          <span class="font-display font-bold text-sm text-white">DESIGN</span>
+          <span class="text-[10px] text-[#00F0FF] ml-1">by Aryan</span>
+        </div>
+      </div>
+
+      <!-- Resolution & FPS Selectors -->
+      <div class="flex items-center gap-1.5 bg-[#18181C] border border-white/10 rounded-xl px-2 py-1">
+        <select id="resSelect" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer">
+          <option value="720p" class="bg-[#18181C]">720p</option>
+          <option value="1080p" selected class="bg-[#18181C]">1080p</option>
+          <option value="2K" class="bg-[#18181C]">2K</option>
+          <option value="4K" class="bg-[#18181C]">4K</option>
+        </select>
+        <span class="text-zinc-600">|</span>
+        <select id="fpsSelect" class="bg-transparent text-xs font-semibold text-[#00F0FF] focus:outline-none cursor-pointer">
+          <option value="24" class="bg-[#18181C]">24fps</option>
+          <option value="30" selected class="bg-[#18181C]">30fps</option>
+          <option value="60" class="bg-[#18181C]">60fps</option>
+        </select>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <label for="editorVideoInput" class="cursor-pointer px-2.5 py-1.5 rounded-xl bg-[#18181C] border border-white/10 hover:border-[#00F0FF] text-xs font-semibold text-white">
+          + Media
+        </label>
+        <input id="editorVideoInput" type="file" accept="video/*" class="hidden" />
+        <button id="exportBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r fr
